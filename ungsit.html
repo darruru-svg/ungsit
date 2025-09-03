@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gunting Batu Kertas Futuristik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff9aeb, #6dd5fa, #2980b9);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center min-h-screen text-white">
+  <div class="bg-white/10 backdrop-blur-lg rounded-2xl shadow-xl p-8 w-full max-w-lg text-center">
+    <h1 class="text-3xl font-bold text-pink-200 mb-6">✂️ Gunting Batu Kertas 🤖</h1>
+    <p class="mb-4 text-blue-100">Pilih senjata Anda dan kalahkan komputer!</p>
+
+    <!-- Choices -->
+    <div class="flex justify-center gap-6 mb-6">
+      <button onclick="play('gunting')" class="bg-pink-500 hover:bg-pink-600 p-4 rounded-xl shadow-lg transition">✂️ Gunting</button>
+      <button onclick="play('batu')" class="bg-blue-500 hover:bg-blue-600 p-4 rounded-xl shadow-lg transition">🪨 Batu</button>
+      <button onclick="play('kertas')" class="bg-purple-500 hover:bg-purple-600 p-4 rounded-xl shadow-lg transition">📄 Kertas</button>
+    </div>
+
+    <!-- Player & Computer Choices -->
+    <div id="choicesDisplay" class="text-lg text-purple-200 mb-4"></div>
+
+    <!-- Result -->
+    <div id="result" class="text-xl font-bold text-pink-100 mb-2"></div>
+    <div id="score" class="text-lg text-blue-100 mb-2"></div>
+  </div>
+
+  <script>
+    let playerScore = 0;
+    let computerScore = 0;
+
+    function play(playerChoice) {
+      const choices = ["gunting", "batu", "kertas"];
+      const emojis = { gunting: "✂️", batu: "🪨", kertas: "📄" };
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+      let result = "";
+
+      if (playerChoice === computerChoice) {
+        result = `Seri! Kamu dan komputer memilih ${playerChoice}.`;
+      } else if (
+        (playerChoice === "gunting" && computerChoice === "kertas") ||
+        (playerChoice === "batu" && computerChoice === "gunting") ||
+        (playerChoice === "kertas" && computerChoice === "batu")
+      ) {
+        result = `Menang! ${playerChoice} mengalahkan ${computerChoice}.`;
+        playerScore++;
+      } else {
+        result = `Kalah! ${computerChoice} mengalahkan ${playerChoice}.`;
+        computerScore++;
+      }
+
+      document.getElementById("choicesDisplay").textContent = `Kamu memilih: ${emojis[playerChoice]} ${playerChoice} | Komputer memilih: ${emojis[computerChoice]} ${computerChoice}`;
+      document.getElementById("result").textContent = result;
+      document.getElementById("score").textContent = `Skor Kamu: ${playerScore} | Skor Komputer: ${computerScore}`;
+    }
+  </script>
+</body>
+</html>
